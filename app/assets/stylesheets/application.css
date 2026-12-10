@@ -59,6 +59,7 @@ legend {
 }
 
 #course-page {
+  padding-bottom: 4rem;
   /* Structure */
   .logo, .details, .assignments {
     margin-top: 1rem;

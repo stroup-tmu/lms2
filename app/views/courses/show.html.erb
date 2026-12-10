@@ -14,8 +14,6 @@
     </div>
 
     <div class="details">
-      <h1><%= @course.name %></h1>
-
       <div class="dropdown">
         <a class="btn btn-secondary dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
           Actions
@@ -27,8 +25,10 @@
         </ul>
       </div>
 
-      <h2>Department</h2>
-      <%= link_to @course.department.name, department_path(@course) %>
+      <h1><%= @course.name %></h1>
+
+      <h2>Details</h2>
+      <p>Department: <%= link_to @course.department.name, department_path(@course) %></p>
 
       <h2>Syllabus</h2>
       <% if @course.syllabus.attached? %>
@@ -41,6 +41,8 @@
 
   <div class="assignments">
     <h2>Assignments</h2>
-    Count: <%= @course.assignments.count %> - <%= link_to "View Assignments", course_assignments_path(@course) %>
+
+    <%= render partial: "assignments/index_content", :locals => { :assignments => @course.assignments.order(:sort_index) } %>
+
   </div>
 </div>

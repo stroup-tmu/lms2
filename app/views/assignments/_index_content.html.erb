@@ -1,0 +1,35 @@
+<div id="publish-check-box-errors">
+</div>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Course</th>
+      <th>Due Date</th>
+      <th>Published</th>
+    </tr>
+  </thead>
+
+  <tbody id="assignments" data-sort-order-url="<%= update_sort_order_course_assignments_path(@course) %>">
+    <% assignments.each do |assignment| %>
+      <%= render partial: "assignments/assignment", :locals => { :assignment => assignment } %>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to "New assignment", new_course_assignment_path(@course), :class => "btn btn-primary assignment-button" %>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div id="assignment-modal-content">
+      </div>
+    </div>
+  </div>
+</div>
