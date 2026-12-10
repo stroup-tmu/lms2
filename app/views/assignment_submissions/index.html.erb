@@ -4,13 +4,4 @@
 
 <h1><%= @assignment.title %> - Submissions</h1>
 
-<div id="assignment_submissions">
-  <% @assignment_submissions.each do |assignment_submission| %>
-    <%= render assignment_submission %>
-    <p>
-      <%= link_to "Show this assignment submission", assignment_submission %>
-    </p>
-  <% end %>
-</div>
-
-<%= link_to "New Submission", new_assignment_assignment_submission_path(@assignment) %>
+<%= render "index_content", :assignment_submissions => @assignment_submissions %>

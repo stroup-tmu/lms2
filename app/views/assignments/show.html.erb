@@ -1,15 +1,14 @@
-<p style="color: green"><%= notice %></p>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="<%= courses_path %>">Courses</a></li>
+    <li class="breadcrumb-item"><%= link_to @assignment.course.name, course_path(@assignment.course) %></li>
+    <li class="breadcrumb-item active" aria-current="page"><%= @assignment.title %></li>
+  </ol>
+</nav>
 
-<table>
-  <tbody>
-    <%= render @assignment %>
-  </tbody>
-</table>
+<h1><%= @assignment.course.name %> - <%= @assignment.title %></h1>
 
+<p><%= @assignment.description %></p>
 
-<div>
-  <%= link_to "Edit this assignment", edit_assignment_path(@assignment) %> |
-  <%= link_to "Back to assignments", course_assignments_path(@assignment.course) %>
-
-  <%= button_to "Destroy this assignment", @assignment, method: :delete %>
-</div>
+<h2>Assignment Submissions</h2>
+<%= render "assignment_submissions/index_content", :assignment_submissions => @assignment.submissions %>

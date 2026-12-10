@@ -20,6 +20,7 @@ Rails.application.routes.draw do
     resources :assignments, :shallow => true do
       patch :update_status, :on => :member
       patch :update_sort_order, :on => :collection
+      resources :assignment_submissions, :shallow => true, :only => [:index, :show]
     end
   end
 

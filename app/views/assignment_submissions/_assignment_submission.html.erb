@@ -1,22 +1,13 @@
-<div id="<%= dom_id assignment_submission %>">
-  <div>
-    <strong>Assignment:</strong>
-    <%= assignment_submission.assignment_id %>
-  </div>
+<tr id="<%= dom_id assignment_submission %>">
+  <td>
+    <%= link_to assignment_submission.text, assignment_submission_path(assignment_submission) %>
+  </td>
 
-  <div>
-    <strong>Student:</strong>
-    <%= assignment_submission.student_id %>
-  </div>
+  <td>
+    <%= assignment_submission.student.name %>
+  </td>
 
-  <div>
-    <strong>Text:</strong>
-    <%= assignment_submission.text %>
-  </div>
-
-  <div>
-    <strong>Complete:</strong>
-    <%= assignment_submission.complete %>
-  </div>
-
-</div>
+  <td>
+    <%= assignment_submission.created_at %>
+  </td>
+</td>

@@ -1,0 +1,14 @@
+<table class="table table-striped table-bordered">
+  <thead>
+    <tr>
+      <th>Text</th>
+      <th>Student</th>
+      <th>Submitted At</th>
+    </tr>
+  </thead>
+  <tbody id="assignment_submissions">
+    <% assignment_submissions.each do |assignment_submission| %>
+      <%= render partial: "assignment_submissions/assignment_submission", locals: { :assignment_submission => assignment_submission } %>
+    <% end %>
+  </tbody>
+</table>

@@ -8,9 +8,9 @@
   <% @assignment_submissions.each do |assignment_submission| %>
     <%= render assignment_submission %>
     <p>
-      <%= link_to "Show this assignment submission", main_submission_path(assignment_submission) %>
+      <%= link_to "Show this assignment submission", assignment_submission %>
     </p>
   <% end %>
 </div>
 
-<%= link_to "New Submission", new_main_assignment_submission_path(@assignment) %>
+<%= link_to "New Submission", new_assignment_assignment_submission_path(@assignment) %>
